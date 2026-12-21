@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta
+      name="description"
+      content="An educational Titanic survival prediction demo powered by the Logistic Regression model from this project."
+    >
+    <title>Titanic | Survival predictor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Titanic survival predictor home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>MODEL<span class="brand-light"> / 01</span></span>
+      </a>
+      <a class="notebook-link" href="Ta.ipynb">View the notebook <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A machine learning demonstration</p>
+        <h1 id="page-title">A voyage into<br><em>survival.</em></h1>
+        <p class="intro-copy">
+          Explore how passenger details inform a prediction from the Logistic Regression model
+          trained in this Titanic project.
+        </p>
+        <div class="model-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>LOGISTIC REGRESSION</span>
+          <span class="note-divider" aria-hidden="true"></span>
+          <span>80.3% HELD-OUT ACCURACY</span>
+        </div>
+        <p class="photo-credit">
+          Titanic leaving Southampton, 1912 ·
+          <a href="https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg" target="_blank" rel="noreferrer">
+            F. G. O. Stuart / Wikimedia Commons, public domain
+          </a>
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Passenger details and prediction">
+        <form class="passenger-card" id="passenger-form">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">01 / Passenger profile</p>
+              <h2>Tell us about<br>the passenger.</h2>
+            </div>
+            <span class="card-icon" aria-hidden="true">✳</span>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Passenger class</span>
+              <select name="pclass">
+                <option value="1">First class</option>
+                <option value="2">Second class</option>
+                <option value="3" selected>Third class</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Sex</span>
+              <select name="sex">
+                <option value="female">Female</option>
+                <option value="male" selected>Male</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Age <small>years</small></span>
+              <input name="age" type="number" min="0" max="100" step="1" value="29" required>
+            </label>
+
+            <label class="field">
+              <span>Fare <small>whole units</small></span>
+              <input name="fare" type="number" min="0" max="600" step="1" value="7" required>
+            </label>
+
+            <label class="field">
+              <span>Siblings / spouses aboard</span>
+              <input name="sibsp" type="number" min="0" max="10" step="1" value="0" required>
+            </label>
+
+            <label class="field">
+              <span>Parents / children aboard</span>
+              <input name="parch" type="number" min="0" max="10" step="1" value="0" required>
+            </label>
+
+            <label class="field field-wide">
+              <span>Port of embarkation</span>
+              <select name="embark_town">
+                <option value="Cherbourg">Cherbourg</option>
+                <option value="Queenstown">Queenstown</option>
+                <option value="Southampton" selected>Southampton</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="form-hint">“Travelling alone” is inferred from the family members entered above.</p>
+          <button class="predict-button" type="submit">
+            <span>Predict outcome</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+        </form>
+
+        <aside class="result-card" id="result-card" aria-live="polite" aria-atomic="true">
+          <div class="result-topline">
+            <p class="eyebrow">02 / Model prediction</p>
+            <span class="result-mark" aria-hidden="true">✳</span>
+          </div>
+          <div class="result-content" id="result-content">
+            <div class="result-watermark" aria-hidden="true">?</div>
+            <p class="result-kicker">Your result awaits</p>
+            <h2>Every voyage<br>has a story.</h2>
+            <p class="result-description">
+              Enter passenger details and run the model to see its prediction.
+            </p>
+          </div>
+          <div class="result-footer">
+            <span>MODEL-BASED ESTIMATE</span>
+            <span>NOT A HISTORICAL RECORD</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="model-section" aria-labelledby="model-title">
+        <div class="model-section-heading">
+          <div>
+            <p class="eyebrow">03 / Notebook results</p>
+            <h2 id="model-title">Five models.<br><em>One comparison.</em></h2>
+          </div>
+          <p>Accuracy measured on the notebook’s 20% holdout test set.</p>
+        </div>
+        <div class="model-scorecard">
+          <div class="score-row selected-model">
+            <span class="score-name">Logistic Regression <small>used in this predictor</small></span>
+            <span class="score-track" aria-hidden="true"><span style="--score: 80.34%"></span></span>
+            <strong>80.34%</strong>
+          </div>
+          <div class="score-row">
+            <span class="score-name">K-Nearest Neighbors</span>
+            <span class="score-track" aria-hidden="true"><span style="--score: 79.21%"></span></span>
+            <strong>79.21%</strong>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Naive Bayes</span>
+            <span class="score-track" aria-hidden="true"><span style="--score: 77.53%"></span></span>
+            <strong>77.53%</strong>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Decision Tree <small>final comparison run</small></span>
+            <span class="score-track" aria-hidden="true"><span style="--score: 79.21%"></span></span>
+            <strong>79.21%</strong>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Support Vector Machine</span>
+            <span class="score-track" aria-hidden="true"><span style="--score: 67.98%"></span></span>
+            <strong>67.98%</strong>
+          </div>
+        </div>
+        <p class="score-note">
+          Decision Tree results vary between runs in the notebook because no random seed is set.
+          Its first evaluation was 80.90%; the final comparison after re-fitting reports 79.21%.
+        </p>
+      </section>
+
+      <section class="project-note" aria-label="About this model">
+        <p><span class="note-number">01</span> Trained with the Titanic dataset used in the project notebook.</p>
+        <p><span class="note-number">02</span> Test accuracy is a holdout metric, not a measure of certainty for one passenger.</p>
+        <p><span class="note-number">03</span> Predictions are educational estimates, not historical records or guarantees.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>TITANIC SURVIVAL PREDICTOR</span>
+      <span>BUILT FROM THE PROJECT MODEL <span aria-hidden="true">·</span> 2026</span>
+    </footer>
+  </body>
+</html>
